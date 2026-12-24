@@ -51,6 +51,13 @@ if(BUILD_TESTING AND EXISTS "${import_test_source}")
     add_test(NAME CXOS2Emulator.Imports COMMAND CXOS2EmulatorImportTests)
 endif()
 
+set(comm_test_source "${CX_RETRO_LIBRARIES}/xxemul/tests/test_os2_comm.c")
+if(BUILD_TESTING AND EXISTS "${comm_test_source}")
+    add_executable(CXOS2EmulatorCommTests "${comm_test_source}")
+    target_link_libraries(CXOS2EmulatorCommTests PRIVATE xxemul::xxemul)
+    add_test(NAME CXOS2Emulator.Comm COMMAND CXOS2EmulatorCommTests)
+endif()
+
 set(country_test_source "${CX_RETRO_LIBRARIES}/xxemul/tests/test_os2_country.c")
 if(BUILD_TESTING AND EXISTS "${country_test_source}")
     add_executable(CXOS2EmulatorCountryTests "${country_test_source}")
