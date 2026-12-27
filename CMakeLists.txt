@@ -40,7 +40,7 @@ if(BUILD_TESTING AND EXISTS "${module_file_test_source}")
 endif()
 if(BUILD_TESTING AND EXISTS "${lx_test_source}")
     add_executable(CXOS2EmulatorLXTests "${lx_test_source}")
-    target_link_libraries(CXOS2EmulatorLXTests PRIVATE xxemul::xxemul)
+    target_link_libraries(CXOS2EmulatorLXTests PRIVATE xxemul::xxemul cdisasm::cdisasm xxfclib::xxfclib)
     add_test(NAME CXOS2Emulator.LX COMMAND CXOS2EmulatorLXTests)
 endif()
 
