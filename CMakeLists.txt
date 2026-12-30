@@ -92,3 +92,29 @@ if(BUILD_TESTING AND EXISTS "${pm_test_source}")
     target_link_libraries(CXOS2EmulatorPMTests PRIVATE xxemul::xxemul)
     add_test(NAME CXOS2Emulator.PM COMMAND CXOS2EmulatorPMTests)
 endif()
+
+if(BUILD_TESTING)
+    find_program(WCL386_EXECUTABLE wcl386)
+    if(WCL386_EXECUTABLE)
+        add_test(NAME CXOS2Emulator.Files COMMAND "${CMAKE_COMMAND}"
+            "-DWCL=${WCL386_EXECUTABLE}" "-DEMULATOR=$<TARGET_FILE:CXOS2Emulator>"
+            "-DSOURCE=${CMAKE_CURRENT_SOURCE_DIR}/tests/files_guest.c"
+            -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/run_guest.cmake")
+        add_test(NAME CXOS2Emulator.Queues COMMAND "${CMAKE_COMMAND}"
+            "-DWCL=${WCL386_EXECUTABLE}" "-DEMULATOR=$<TARGET_FILE:CXOS2Emulator>"
+            "-DSOURCE=${CMAKE_CURRENT_SOURCE_DIR}/tests/queue_guest.c"
+            -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/run_guest.cmake")
+        add_test(NAME CXOS2Emulator.Execution COMMAND "${CMAKE_COMMAND}"
+            "-DWCL=${WCL386_EXECUTABLE}" "-DEMULATOR=$<TARGET_FILE:CXOS2Emulator>"
+            "-DSOURCE=${CMAKE_CURRENT_SOURCE_DIR}/tests/exec_guest.c"
+            -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/run_guest.cmake")
+        add_test(NAME CXOS2Emulator.Services COMMAND "${CMAKE_COMMAND}"
+            "-DWCL=${WCL386_EXECUTABLE}" "-DEMULATOR=$<TARGET_FILE:CXOS2Emulator>"
+            "-DSOURCE=${CMAKE_CURRENT_SOURCE_DIR}/tests/services_guest.c"
+            -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/run_guest.cmake")
+        add_test(NAME CXOS2Emulator.Threads COMMAND "${CMAKE_COMMAND}"
+            "-DWCL=${WCL386_EXECUTABLE}" "-DEMULATOR=$<TARGET_FILE:CXOS2Emulator>"
+            "-DSOURCE=${CMAKE_CURRENT_SOURCE_DIR}/tests/thread_guest.c"
+            -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/run_guest.cmake")
+    endif()
+endif()
